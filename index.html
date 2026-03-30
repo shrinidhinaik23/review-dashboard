@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReviewIQ Premium Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root{
+      --bg:#f5f8fc;
+      --bg-2:#eef4fb;
+      --surface:rgba(255,255,255,0.84);
+      --surface-strong:#ffffff;
+      --surface-soft:#f8fbff;
+      --surface-elevated:rgba(255,255,255,0.94);
+      --sidebar:#0d1322;
+      --sidebar-2:#10192c;
+      --line:#e6edf5;
+      --line-2:#dbe5f0;
+      --text:#0f172a;
+      --muted:#64748b;
+      --muted-2:#94a3b8;
+
+      --primary:#2563eb;
+      --primary-2:#4f46e5;
+      --primary-soft:#eef4ff;
+      --violet:#7c3aed;
+      --violet-soft:#f5f3ff;
+      --success:#16a34a;
+      --success-soft:#ecfdf3;
+      --danger:#dc2626;
+      --danger-soft:#fef2f2;
+      --warning:#d97706;
+      --warning-soft:#fff7ed;
+
+      --shadow-xl:0 28px 64px rgba(15,23,42,0.12);
+      --shadow-lg:0 18px 42px rgba(15,23,42,0.08);
+      --shadow-md:0 10px 24px rgba(15,23,42,0.06);
+      --shadow-sm:0 4px 14px rgba(15,23,42,0.04);
+
+      --radius-xl:24px;
+      --radius-lg:20px;
+      --radius-md:16px;
+      --radius-sm:12px;
+
+      --sidebar-width:300px;
+      --sidebar-collapsed-width:94px;
+      --blur:14px;
+      --transition:220ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    body.theme-dark{
+      --bg:#08101b;
+      --bg-2:#0b1423;
+      --surface:rgba(14,20,34,0.84);
+      --surface-strong:#101826;
+      --surface-soft:#0f1828;
+      --surface-elevated:rgba(16,24,38,0.96);
+      --sidebar:#070d18;
+      --sidebar-2:#0a1120;
+      --line:#1b2638;
+      --line-2:#223047;
+      --text:#e5eefb;
+      --muted:#94a3b8;
+      --muted-2:#64748b;
+
+      --primary:#60a5fa;
+      --primary-2:#818cf8;
+      --primary-soft:#13233f;
+      --violet:#a78bfa;
+      --violet-soft:#21163d;
+      --success:#4ade80;
+      --success-soft:#0d2518;
+      --danger:#f87171;
+      --danger-soft:#2a1114;
+      --warning:#fbbf24;
+      --warning-soft:#2b2008;
+
+      --shadow-xl:0 24px 64px rgba(0,0,0,0.45);
+      --shadow-lg:0 16px 40px rgba(0,0,0,0.34);
+      --shadow-md:0 8px 22px rgba(0,0,0,0.26);
+      --shadow-sm:0 4px 10px rgba(0,0,0,0.18);
+    }
+
+    body.theme-midnight{
+      --bg:#020617;
+      --bg-2:#0f172a;
+      --surface:rgba(15,23,42,0.84);
+      --surface-strong:#111827;
+      --surface-soft:#0f1a2e;
+      --surface-elevated:rgba(17,24,39,0.96);
+      --sidebar:#020617;
+      --sidebar-2:#0b1220;
+      --line:#1e293b;
+      --line-2:#334155;
+      --text:#e2e8f0;
+      --muted:#94a3b8;
+      --muted-2:#64748b;
+
+      --primary:#38bdf8;
+      --primary-2:#6366f1;
+      --primary-soft:#082f49;
+      --violet:#8b5cf6;
+      --violet-soft:#2e1065;
+      --success:#22c55e;
+      --success-soft:#052e16;
+      --danger:#fb7185;
+      --danger-soft:#3b0a14;
+      --warning:#f59e0b;
+      --warning-soft:#451a03;
+    }
+
+    body.theme-aurora{
+      --bg:#f7f7ff;
+      --bg-2:#eefcf8;
+      --surface:rgba(255,255,255,0.84);
+      --surface-strong:#ffffff;
+      --surface-soft:#f7fffc;
+      --surface-elevated:rgba(255,255,255,0.95);
+      --sidebar:#111827;
+      --sidebar-2:#1f2937;
+      --line:#dbe7e2;
+      --line-2:#c6ddd5;
+      --text:#102a2a;
+      --muted:#5f7c7c;
+      --muted-2:#7c9696;
+
+      --primary:#0ea5e9;
+      --primary-2:#10b981;
+      --primary-soft:#ecfeff;
+      --violet:#8b5cf6;
+      --violet-soft:#f5f3ff;
+      --success:#10b981;
+      --success-soft:#ecfdf5;
+      --danger:#ef4444;
+      --danger-soft:#fef2f2;
+      --warning:#f59e0b;
+      --warning-soft:#fffbeb;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html, body{height:100%}
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(79,70,229,0.10), transparent 22%),
+        radial-gradient(circle at top right, rgba(6,182,212,0.08), transparent 20%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      min-height:100vh;
+      transition:background var(--transition), color var(--transition);
+      overflow:hidden;
+    }
+
+    a{text-decoration:none;color:inherit}
+    button,input,select{font:inherit}
+    button{border:none;background:none}
+
+    .app{
+      height:100vh;
+      display:grid;
+      grid-template-columns:var(--sidebar-width) 1fr;
+      transition:grid-template-columns var(--transition);
+    }
+
+    body.sidebar-collapsed .app{
+      grid-template-columns:var(--sidebar-collapsed-width) 1fr;
+    }
+
+    .sidebar{
+      height:100vh;
+      background:linear-gradient(180deg, var(--sidebar) 0%, var(--sidebar-2) 100%);
+      border-right:1px solid rgba(255,255,255,0.05);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .sidebar::before,
+    .sidebar::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      pointer-events:none;
+      filter:blur(18px);
+      opacity:.35;
+    }
+
+    .sidebar::before{
+      width:180px;height:180px;
+      right:-60px;top:-30px;
+      background:radial-gradient(circle, rgba(79,70,229,0.60), transparent 70%);
+    }
+
+    .sidebar::after{
+      width:150px;height:150px;
+      left:-40px;bottom:20px;
+      background:radial-gradient(circle, rgba(6,182,212,0.45), transparent 70%);
+    }
+
+    .sidebar-scroll{
+      height:100%;
+      overflow-y:auto;
+      overflow-x:hidden;
+      padding:18px 14px 22px;
+      position:relative;
+      z-index:1;
+      scrollbar-width:thin;
+      scrollbar-color:rgba(255,255,255,0.14) transparent;
+    }
+
+    .sidebar-scroll::-webkit-scrollbar{width:8px}
+    .sidebar-scroll::-webkit-scrollbar-thumb{
+      background:rgba(255,255,255,0.14);
+      border-radius:999px;
+    }
+
+    .sidebar-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:16px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      min-width:0;
+    }
+
+    .brand-logo{
+      width:52px;height:52px;border-radius:16px;
+      display:grid;place-items:center;
+      color:#fff;font-weight:900;font-size:16px;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow:0 16px 34px rgba(79,70,229,0.35);
+      flex-shrink:0;
+    }
+
+    .brand-text{min-width:0}
+
+    .brand-text h2{
+      font-size:17px;
+      font-weight:900;
+      letter-spacing:-.03em;
+      color:#fff;
+      line-height:1.2;
+      white-space:nowrap;
+    }
+
+    .brand-text p{
+      margin-top:6px;
+      font-size:12px;
+      color:#a3b0c3;
+      line-height:1.45;
+    }
+
+    .collapse-btn{
+      width:44px;height:44px;border-radius:14px;
+      display:grid;place-items:center;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.08);
+      color:#fff;
+      cursor:pointer;
+      flex-shrink:0;
+      transition:all var(--transition);
+    }
+
+    .collapse-btn:hover{
+      background:rgba(255,255,255,0.13);
+      transform:translateY(-1px);
+    }
+
+    .collapse-btn svg{
+      width:18px;height:18px;stroke:currentColor;
+      transition:transform var(--transition);
+    }
+
+    body.sidebar-collapsed .collapse-btn svg{
+      transform:rotate(180deg);
+    }
+
+    .menu-title{
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      color:#71819c;
+      padding:0 14px;
+      margin:16px 0 10px;
+    }
+
+    .nav{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .nav-item{
+      width:100%;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:14px 14px;
+      border-radius:18px;
+      color:#d0d8e4;
+      font-size:14px;
+      font-weight:700;
+      border:1px solid transparent;
+      transition:all var(--transition);
+      cursor:pointer;
+      text-align:left;
+    }
+
+    .nav-item:hover{
+      background:rgba(255,255,255,0.06);
+      color:#fff;
+      transform:translateX(2px);
+    }
+
+    .nav-item.active{
+      background:linear-gradient(180deg, rgba(96,165,250,0.18), rgba(167,139,250,0.16));
+      color:#fff;
+      border-color:rgba(255,255,255,0.07);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    .nav-icon{
+      width:20px;height:20px;
+      display:inline-flex;align-items:center;justify-content:center;
+      flex-shrink:0;
+    }
+
+    .nav-icon svg{
+      width:18px;height:18px;stroke:currentColor;
+    }
+
+    .nav-label{
+      white-space:nowrap;
+    }
+
+    .theme-box{
+      padding:16px;
+      border-radius:20px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.05));
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(10px);
+      margin-top:4px;
+    }
+
+    .theme-box h4{
+      color:#fff;
+      font-size:13px;
+      font-weight:800;
+      margin-bottom:12px;
+    }
+
+    .theme-select{
+      width:100%;
+      height:46px;
+      padding:0 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,0.10);
+      background:rgba(255,255,255,0.12);
+      color:#fff;
+      outline:none;
+      cursor:pointer;
+    }
+
+    .theme-select option{
+      color:#111827;
+    }
+
+    .sidebar-card{
+      margin-top:18px;
+      padding:16px;
+      border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.05));
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(10px);
+    }
+
+    .sidebar-card h4{
+      color:#fff;
+      font-size:14px;
+      font-weight:900;
+      margin-bottom:10px;
+      line-height:1.35;
+    }
+
+    .sidebar-card p{
+      color:#cad5e3;
+      font-size:12px;
+      line-height:1.65;
+      margin-bottom:14px;
+    }
+
+    .sidebar-card button{
+      width:100%;
+      padding:11px 13px;
+      border-radius:12px;
+      background:#fff;
+      color:#0b1220;
+      font-weight:900;
+      cursor:pointer;
+      box-shadow:var(--shadow-sm);
+    }
+
+    body.sidebar-collapsed .brand-text,
+    body.sidebar-collapsed .menu-title,
+    body.sidebar-collapsed .nav-label,
+    body.sidebar-collapsed .theme-box h4,
+    body.sidebar-collapsed .theme-select,
+    body.sidebar-collapsed .sidebar-card h4,
+    body.sidebar-collapsed .sidebar-card p,
+    body.sidebar-collapsed .sidebar-card button{
+      display:none;
+    }
+
+    body.sidebar-collapsed .sidebar-top{
+      flex-direction:column;
+      align-items:center;
+    }
+
+    body.sidebar-collapsed .brand{
+      justify-content:center;
+    }
+
+    body.sidebar-collapsed .nav-item{
+      justify-content:center;
+      padding:14px 12px;
+    }
+
+    body.sidebar-collapsed .theme-box,
+    body.sidebar-collapsed .sidebar-card{
+      padding:10px;
+      min-height:0;
+    }
+
+    .main{
+      height:100vh;
+      overflow:auto;
+      padding:24px;
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      padding:18px 20px;
+      border-radius:var(--radius-xl);
+      background:var(--surface);
+      border:1px solid rgba(255,255,255,0.65);
+      backdrop-filter:blur(var(--blur));
+      box-shadow:var(--shadow-lg);
+    }
+
+    .topbar h1{
+      font-size:26px;
+      font-weight:900;
+      letter-spacing:-.04em;
+      margin-bottom:4px;
+    }
+
+    .topbar p{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    .topbar-right{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .search{
+      position:relative;
+      min-width:300px;
+    }
+
+    .search input{
+      width:100%;
+      height:50px;
+      padding:0 16px 0 46px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:var(--surface-elevated);
+      color:var(--text);
+      outline:none;
+      box-shadow:var(--shadow-sm);
+      transition:all var(--transition);
+    }
+
+    .search input:focus{
+      border-color:rgba(96,165,250,0.6);
+      box-shadow:0 0 0 4px rgba(96,165,250,0.10), var(--shadow-sm);
+    }
+
+    .search .search-icon{
+      position:absolute;
+      left:15px;
+      top:50%;
+      transform:translateY(-50%);
+      width:18px;height:18px;
+      color:var(--muted);
+    }
+
+    .icon-btn{
+      width:48px;height:48px;
+      border-radius:15px;
+      border:1px solid var(--line);
+      background:var(--surface-elevated);
+      display:grid;place-items:center;
+      color:var(--text);
+      cursor:pointer;
+      box-shadow:var(--shadow-sm);
+      position:relative;
+      transition:all var(--transition);
+    }
+
+    .icon-btn:hover{transform:translateY(-1px)}
+    .icon-btn svg{width:19px;height:19px;stroke:currentColor}
+
+    .notify-dot{
+      position:absolute;
+      right:10px;top:10px;
+      width:10px;height:10px;border-radius:50%;
+      background:var(--danger);
+      border:2px solid var(--surface-elevated);
+    }
+
+    .profile{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border-radius:15px;
+      border:1px solid var(--line);
+      background:var(--surface-elevated);
+      box-shadow:var(--shadow-sm);
+    }
+
+    .avatar{
+      width:40px;height:40px;border-radius:50%;
+      display:grid;place-items:center;
+      color:#fff;font-weight:900;font-size:14px;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow:0 10px 20px rgba(79,70,229,0.22);
+    }
+
+    .profile h4{font-size:14px;font-weight:800;line-height:1.15}
+    .profile p{font-size:12px;color:var(--muted);margin-top:2px}
+
+    .card{
+      background:var(--surface);
+      border:1px solid rgba(255,255,255,0.72);
+      border-radius:var(--radius-xl);
+      backdrop-filter:blur(var(--blur));
+      box-shadow:var(--shadow-lg);
+      transition:all var(--transition);
+    }
+
+    .card:hover{
+      transform:translateY(-2px);
+      box-shadow:var(--shadow-xl);
+    }
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:16px;
+    }
+
+    .section-head h3{
+      font-size:18px;
+      font-weight:900;
+      letter-spacing:-.02em;
+      margin-bottom:4px;
+    }
+
+    .section-head p{
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    .pill-head{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:var(--primary-soft);
+      color:var(--primary);
+      border:1px solid var(--line-2);
+      font-size:12px;
+      font-weight:900;
+    }
+
+    .tab-content{display:none}
+    .tab-content.active{display:block}
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+      margin-bottom:18px;
+    }
+
+    .stat-card{
+      position:relative;
+      overflow:hidden;
+      padding:20px;
+    }
+
+    .stat-card::before{
+      content:"";
+      position:absolute;
+      right:-28px;top:-28px;
+      width:140px;height:140px;border-radius:50%;
+      background:radial-gradient(circle, rgba(96,165,250,0.12), transparent 70%);
+      pointer-events:none;
+    }
+
+    .stat-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+      position:relative;
+      z-index:1;
+    }
+
+    .stat-label{font-size:13px;font-weight:800;color:var(--muted)}
+
+    .stat-icon{
+      width:48px;height:48px;border-radius:16px;
+      display:grid;place-items:center;border:1px solid transparent;
+    }
+
+    .stat-icon svg{width:21px;height:21px;stroke:currentColor}
+    .icon-blue{background:var(--primary-soft); color:var(--primary); border-color:#dbe7ff}
+    .icon-violet{background:var(--violet-soft); color:var(--violet); border-color:#e9ddff}
+    .icon-green{background:var(--success-soft); color:var(--success); border-color:#cbf3d8}
+    .icon-red{background:var(--danger-soft); color:var(--danger); border-color:#fecaca}
+
+    .stat-value{
+      font-size:32px;
+      font-weight:900;
+      letter-spacing:-.05em;
+      line-height:1;
+      margin-bottom:12px;
+      position:relative;
+      z-index:1;
+    }
+
+    .subline{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:var(--muted);
+      font-size:13px;
+      position:relative;
+      z-index:1;
+    }
+
+    .trend-up{color:var(--success);font-weight:900}
+    .trend-down{color:var(--danger);font-weight:900}
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.18fr .82fr;
+      gap:18px;
+      margin-bottom:18px;
+    }
+
+    .hero-card{
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-card::after{
+      content:"";
+      position:absolute;inset:0;
+      background:
+        radial-gradient(circle at top right, rgba(79,70,229,0.10), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(6,182,212,0.08), transparent 25%);
+      pointer-events:none;
+    }
+
+    .hero-card > *{position:relative;z-index:1}
+
+    .hero-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:16px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .hero-header h3{
+      font-size:20px;
+      font-weight:900;
+      letter-spacing:-.03em;
+      margin-bottom:6px;
+    }
+
+    .hero-header p{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.65;
+      max-width:700px;
+    }
+
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+    .btn{
+      padding:11px 15px;
+      border-radius:13px;
+      cursor:pointer;
+      font-size:13px;
+      font-weight:900;
+      transition:all var(--transition);
+    }
+
+    .btn-primary{
+      color:#fff;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow:0 14px 28px rgba(79,70,229,0.18);
+    }
+
+    .btn-primary:hover{transform:translateY(-1px)}
+
+    .btn-secondary{
+      color:var(--text);
+      background:var(--surface-elevated);
+      border:1px solid var(--line);
+    }
+
+    .btn-secondary:hover{background:var(--surface-strong)}
+
+    .health-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+    }
+
+    .mini-metric{
+      padding:16px;
+      border-radius:18px;
+      background:var(--surface-elevated);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow-sm);
+      transition:all var(--transition);
+    }
+
+    .mini-metric:hover{
+      transform:translateY(-2px);
+      box-shadow:var(--shadow-md);
+    }
+
+    .mini-metric h4{
+      font-size:12px;
+      color:var(--muted);
+      font-weight:800;
+      margin-bottom:8px;
+    }
+
+    .mini-metric .value{
+      font-size:24px;
+      font-weight:900;
+      letter-spacing:-.04em;
+      margin-bottom:6px;
+    }
+
+    .mini-metric p{
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.55;
+    }
+
+    .charts{
+      display:grid;
+      grid-template-columns:1.02fr 1fr;
+      gap:18px;
+      margin-bottom:18px;
+    }
+
+    .chart-card{padding:20px;min-height:355px}
+    .chart-wrap{position:relative;height:270px}
+    .line-card{padding:20px;margin-bottom:18px}
+
+    .bottom{
+      display:grid;
+      grid-template-columns:.92fr 1.4fr;
+      gap:18px;
+      margin-bottom:18px;
+    }
+
+    .panel{padding:20px}
+
+    .alerts{display:flex;flex-direction:column;gap:14px}
+
+    .alert{
+      position:relative;
+      overflow:hidden;
+      padding:16px;
+      border-radius:18px;
+      background:var(--surface-elevated);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow-sm);
+      transition:all var(--transition);
+    }
+
+    .alert:hover{
+      transform:translateX(2px);
+      box-shadow:var(--shadow-md);
+    }
+
+    .alert::before{
+      content:"";
+      position:absolute;
+      left:0;top:0;bottom:0;
+      width:5px;border-radius:10px;
+      background:#cbd5e1;
+    }
+
+    .alert.high::before{background:var(--danger)}
+    .alert.medium::before{background:var(--warning)}
+    .alert.low::before{background:var(--success)}
+
+    .alert-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:8px;
+    }
+
+    .alert h4{
+      font-size:14px;
+      font-weight:900;
+      line-height:1.45;
+      max-width:76%;
+    }
+
+    .alert p{
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.65;
+    }
+
+    .priority-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:7px 11px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:.03em;
+      border:1px solid transparent;
+      white-space:nowrap;
+    }
+
+    .pill-high{background:var(--danger-soft);color:var(--danger);border-color:#fecaca}
+    .pill-medium{background:var(--warning-soft);color:var(--warning);border-color:#fed7aa}
+    .pill-low{background:var(--success-soft);color:var(--success);border-color:#bbf7d0}
+
+    .reviews{display:flex;flex-direction:column;gap:14px}
+
+    .review{
+      padding:16px;
+      border-radius:20px;
+      background:var(--surface-elevated);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow-sm);
+      transition:all var(--transition);
+    }
+
+    .review:hover{
+      transform:translateY(-2px);
+      box-shadow:var(--shadow-lg);
+      border-color:var(--line-2);
+    }
+
+    .review-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+
+    .user{display:flex;align-items:center;gap:12px}
+
+    .user-avatar{
+      width:44px;height:44px;border-radius:50%;
+      display:grid;place-items:center;
+      font-size:14px;font-weight:900;
+      color:var(--primary);
+      background:linear-gradient(135deg, rgba(96,165,250,0.18), rgba(167,139,250,0.20));
+      border:1px solid var(--line-2);
+    }
+
+    .user h4{font-size:14px;font-weight:900;margin-bottom:3px}
+    .user p{font-size:12px;color:var(--muted)}
+
+    .review-meta{
+      display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    }
+
+    .platform-badge,
+    .rating{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:7px 10px;border-radius:12px;font-size:12px;font-weight:900;
+      border:1px solid var(--line);
+      background:var(--surface-soft);
+    }
+
+    .platform-amazon{color:#b45309;background:#fffaf0;border-color:#fde7b2}
+    .platform-flipkart{color:#1d4ed8;background:#eef4ff;border-color:#dbe7ff}
+    .platform-shopify{color:#15803d;background:#ecfdf3;border-color:#bbf7d0}
+    .platform-instagram{color:#a21caf;background:#fdf4ff;border-color:#f5d0fe}
+    .rating{color:#b45309;background:#fffaf0;border-color:#fde7b2}
+
+    .review-text{
+      font-size:14px;
+      line-height:1.72;
+      color:color-mix(in srgb, var(--text) 82%, transparent);
+      margin-bottom:12px;
+    }
+
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+
+    .tag{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:7px 10px;border-radius:999px;
+      font-size:12px;font-weight:900;border:1px solid transparent;
+      transition:all var(--transition);
+    }
+
+    .tag:hover{transform:translateY(-1px)}
+    .tag.issue{background:var(--primary-soft);color:var(--primary);border-color:#dbe7ff}
+    .tag.negative{background:var(--danger-soft);color:var(--danger);border-color:#fecaca}
+    .tag.positive{background:var(--success-soft);color:var(--success);border-color:#bbf7d0}
+    .tag.mixed{background:var(--warning-soft);color:var(--warning);border-color:#fed7aa}
+
+    .ai-note{
+      padding:13px 14px;
+      border-radius:14px;
+      background:linear-gradient(180deg, color-mix(in srgb, var(--primary-soft) 55%, transparent), var(--surface-soft));
+      border:1px dashed var(--line-2);
+      font-size:13px;
+      line-height:1.65;
+      color:var(--muted);
+      margin-bottom:12px;
+    }
+
+    .actions{
+      display:flex;flex-wrap:wrap;gap:10px;
+    }
+
+    .btn-sm{
+      padding:10px 14px;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:13px;
+      font-weight:900;
+      transition:all var(--transition);
+    }
+
+    .btn-main{
+      color:#fff;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow:0 10px 20px rgba(79,70,229,0.18);
+    }
+
+    .btn-main:hover{transform:translateY(-1px)}
+
+    .btn-ghost{
+      background:var(--surface-soft);
+      color:var(--text);
+      border:1px solid var(--line);
+    }
+
+    .btn-ghost:hover{background:var(--surface-strong)}
+
+    .btn-soft{
+      background:var(--primary-soft);
+      color:var(--primary);
+      border:1px solid transparent;
+    }
+
+    .insights{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+    }
+
+    .insight{
+      position:relative;
+      overflow:hidden;
+      padding:18px;
+      border-radius:20px;
+      background:var(--surface-elevated);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow-sm);
+      transition:all var(--transition);
+    }
+
+    .insight:hover{
+      transform:translateY(-2px);
+      box-shadow:var(--shadow-md);
+    }
+
+    .insight::after{
+      content:"";
+      position:absolute;
+      right:-24px;top:-24px;
+      width:92px;height:92px;border-radius:50%;
+      background:radial-gradient(circle, rgba(96,165,250,0.13), transparent 70%);
+      pointer-events:none;
+    }
+
+    .insight h4{
+      position:relative;z-index:1;
+      font-size:13px;color:var(--muted);font-weight:900;margin-bottom:10px;
+    }
+
+    .insight .value{
+      position:relative;z-index:1;
+      font-size:28px;font-weight:900;letter-spacing:-.04em;margin-bottom:8px;
+    }
+
+    .insight p{
+      position:relative;z-index:1;
+      font-size:13px;color:var(--muted);line-height:1.65;
+    }
+
+    .analytics-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      margin-bottom:18px;
+    }
+
+    .analytics-list{
+      display:grid;
+      gap:14px;
+    }
+
+    .metric-list-item{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      padding:16px;
+      border-radius:16px;
+      background:var(--surface-elevated);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow-sm);
+    }
+
+    .metric-list-item h4{
+      font-size:14px;
+      font-weight:800;
+      margin-bottom:4px;
+    }
+
+    .metric-list-item p{
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    .metric-list-item .metric-value{
+      font-size:20px;
+      font-weight:900;
+      color:var(--primary);
+      white-space:nowrap;
+    }
+
+    .reviews-page-grid{
+      display:grid;
+      grid-template-columns:1fr 320px;
+      gap:18px;
+    }
+
+    .filter-panel{padding:20px}
+
+    .filter-group{margin-bottom:16px}
+
+    .filter-group label{
+      display:block;
+      font-size:13px;
+      font-weight:800;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+
+    .filter-group select,
+    .filter-group input{
+      width:100%;
+      height:44px;
+      padding:0 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:var(--surface-elevated);
+      color:var(--text);
+      outline:none;
+    }
+
+    @media (max-width:1280px){
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .hero-grid{grid-template-columns:1fr}
+      .charts,.bottom,.insights,.analytics-grid,.reviews-page-grid{grid-template-columns:1fr}
+    }
+
+    @media (max-width:960px){
+      body{overflow:auto}
+      .app{grid-template-columns:1fr !important;height:auto}
+      .sidebar,.main{height:auto}
+      .sidebar-scroll,.main{overflow:visible}
+
+      body.sidebar-collapsed .brand-text,
+      body.sidebar-collapsed .menu-title,
+      body.sidebar-collapsed .nav-label,
+      body.sidebar-collapsed .theme-box h4,
+      body.sidebar-collapsed .theme-select,
+      body.sidebar-collapsed .sidebar-card h4,
+      body.sidebar-collapsed .sidebar-card p,
+      body.sidebar-collapsed .sidebar-card button{
+        display:initial;
+      }
+
+      body.sidebar-collapsed .nav-item{
+        justify-content:flex-start;
+        padding:14px;
+      }
+
+      body.sidebar-collapsed .sidebar-top{
+        flex-direction:row;
+      }
+
+      body.sidebar-collapsed .brand{
+        justify-content:flex-start;
+      }
+
+      .search{min-width:100%}
+      .topbar-right{width:100%}
+    }
+
+    @media (max-width:680px){
+      .main{padding:14px}
+      .stats{grid-template-columns:1fr}
+      .health-grid{grid-template-columns:1fr}
+      .topbar h1{font-size:22px}
+      .stat-value{font-size:28px}
+      .alert h4{max-width:100%}
+      .search{min-width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-scroll">
+        <div class="sidebar-top">
+          <div class="brand">
+            <div class="brand-logo">RI</div>
+            <div class="brand-text">
+              <h2>ReviewIQ Premium</h2>
+              <p>Customer Intelligence<br>Platform</p>
+            </div>
+          </div>
+
+          <button class="collapse-btn" id="collapseBtn" aria-label="Collapse sidebar">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="menu-title">Main</div>
+        <nav class="nav">
+          <button class="nav-item active tab-btn" data-tab="dashboardTab">
+            <span class="nav-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+            </span>
+            <span class="nav-label">Dashboard</span>
+          </button>
+
+          <button class="nav-item tab-btn" data-tab="analyticsTab">
+            <span class="nav-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M4 19V9m8 10V5m8 14v-7"/></svg>
+            </span>
+            <span class="nav-label">Analytics</span>
+          </button>
+
+          <button class="nav-item tab-btn" data-tab="reviewsTab">
+            <span class="nav-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M7 10h10M7 14h7M5 20l-2 1 1-3V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5Z"/></svg>
+            </span>
+            <span class="nav-label">Reviews</span>
+          </button>
+
+          <button class="nav-item tab-btn" data-tab="alertsTab">
+            <span class="nav-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M12 9l1.5 3 3 .5-2.25 2.25.5 3L12 16l-2.75 1.75.5-3L7.5 12.5l3-.5L12 9Z"/><path d="M12 3v2M4.93 4.93l1.41 1.41M3 12h2m13.66-5.66 1.41-1.41M19 12h2"/></svg>
+            </span>
+            <span class="nav-label">Alerts</span>
+          </button>
+
+          <button class="nav-item tab-btn" data-tab="aiInsightsTab">
+            <span class="nav-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M9.5 16.5c-2-2-.5-5.5 2.5-5.5s4.5 3.5 2.5 5.5M12 3c4.97 0 9 4.03 9 9s-4.03 9-9 9-9-4.03-9-9"/><path d="M12 7v1M8.5 9.5l.7.7M15.5 9.5l-.7.7"/></svg>
+            </span>
+            <span class="nav-label">AI Insights</span>
+          </button>
+
+          <button class="nav-item tab-btn" data-tab="reportsTab">
+            <span class="nav-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M4 19h16M7 16V8m5 8V5m5 11v-6"/></svg>
+            </span>
+            <span class="nav-label">Reports</span>
+          </button>
+        </nav>
+
+        <div class="menu-title">Theme</div>
+        <div class="theme-box">
+          <h4>Choose Theme</h4>
+          <select id="themeSelector" class="theme-select" aria-label="Choose theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="midnight">Midnight</option>
+            <option value="aurora">Aurora</option>
+          </select>
+        </div>
+
+        <div class="menu-title">Operations</div>
+        <nav class="nav">
+          <button class="nav-item tab-btn" data-tab="productsTab">
+            <span class="nav-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M6 7h13l-1.2 6H8L6 4H3"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg>
+            </span>
+            <span class="nav-label">Products</span>
+          </button>
+
+          <button class="nav-item tab-btn" data-tab="platformsTab">
+            <span class="nav-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M3 12h18M12 3c2.5 2.7 4 5.7 4 9s-1.5 6.3-4 9c-2.5-2.7-4-5.7-4-9s1.5-6.3 4-9Z"/></svg>
+            </span>
+            <span class="nav-label">Platforms</span>
+          </button>
+
+          <button class="nav-item tab-btn" data-tab="settingsTab">
+            <span class="nav-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M12 8.5A3.5 3.5 0 1 0 12 15.5A3.5 3.5 0 1 0 12 8.5Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 15 19.4a1.65 1.65 0 0 0-1 .6 1.65 1.65 0 0 0-.4 1v.17a2 2 0 1 1-4 0V21a1.65 1.65 0 0 0-.4-1 1.65 1.65 0 0 0-1-.6 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-.6-1 1.65 1.65 0 0 0-1-.4H2.83a2 2 0 1 1 0-4H3a1.65 1.65 0 0 0 1-.4 1.65 1.65 0 0 0 .6-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-.6 1.65 1.65 0 0 0 .4-1V2.83a2 2 0 1 1 4 0V3a1.65 1.65 0 0 0 .4 1 1.65 1.65 0 0 0 1 .6 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.25.3.46.65.6 1 .12.32.18.66.18 1s-.06.68-.18 1c-.14.35-.35.7-.6 1Z"/></svg>
+            </span>
+            <span class="nav-label">Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-card">
+          <h4>Weekly AI Report Ready</h4>
+          <p>Your latest summary includes top issues, sentiment movement, and response priorities across platforms.</p>
+          <button>Download Summary</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="topbar">
+        <div>
+          <h1 id="pageTitle">Review Intelligence Dashboard</h1>
+          <p id="pageSubtitle">Turn scattered ecommerce reviews into clear insights, faster actions, and stronger product decisions.</p>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search">
+            <span class="search-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </span>
+            <input type="text" placeholder="Search reviews, issues, product names..." />
+          </div>
+
+          <button class="icon-btn" aria-label="Notifications">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5m6 0a3 3 0 1 1-6 0m6 0H9"/></svg>
+            <span class="notify-dot"></span>
+          </button>
+
+          <div class="profile">
+            <div class="avatar">BN</div>
+            <div>
+              <h4>Brand Owner</h4>
+              <p>NovaSkin Care</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboardTab" class="tab-content active">
+        <div class="stats">
+          <div class="card stat-card">
+            <div class="stat-row">
+              <div class="stat-label">Average Rating</div>
+              <div class="stat-icon icon-blue">
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="m12 3 2.7 5.46 6.03.88-4.36 4.24 1.03 5.99L12 16.7l-5.4 2.87 1.03-5.99L3.27 9.34l6.03-.88L12 3Z"/></svg>
+              </div>
+            </div>
+            <div class="stat-value">4.2</div>
+            <div class="subline"><span class="trend-up">↑ 0.3%</span> compared to last month</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-row">
+              <div class="stat-label">Total Reviews</div>
+              <div class="stat-icon icon-violet">
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M4 19V9m8 10V5m8 14v-7"/></svg>
+              </div>
+            </div>
+            <div class="stat-value">12,450</div>
+            <div class="subline"><span class="trend-up">↑ 8.4%</span> 320 new reviews this week</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-row">
+              <div class="stat-label">Positive Reviews</div>
+              <div class="stat-icon icon-green">
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M7 13s1.5 2 5 2 5-2 5-2M9 9h.01M15 9h.01"/><circle cx="12" cy="12" r="9"/></svg>
+              </div>
+            </div>
+            <div class="stat-value">72%</div>
+            <div class="subline"><span class="trend-up">↑ 4.1%</span> stronger satisfaction trend</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-row">
+              <div class="stat-label">Negative Reviews</div>
+              <div class="stat-icon icon-red">
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M7 15s1.5-2 5-2 5 2 5 2M9 9h.01M15 9h.01"/><circle cx="12" cy="12" r="9"/></svg>
+              </div>
+            </div>
+            <div class="stat-value">18%</div>
+            <div class="subline"><span class="trend-down">↑ 2.2%</span> delivery complaints increasing</div>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="card hero-card">
+            <div class="hero-header">
+              <div>
+                <h3>Brand Health Overview</h3>
+                <p>
+                  ReviewIQ detects strong product satisfaction overall, but delivery and packaging complaints are rising.
+                  The biggest improvement opportunity is operational reliability, not product quality.
+                </p>
+              </div>
+              <div class="hero-actions">
+                <button class="btn btn-primary">Generate AI Report</button>
+                <button class="btn btn-secondary">Export Dashboard</button>
+              </div>
+            </div>
+
+            <div class="health-grid">
+              <div class="mini-metric">
+                <h4>Top Complaint Cluster</h4>
+                <div class="value">Delivery</div>
+                <p>35% of negative reviews are linked to delays, courier reliability, or dispatch issues.</p>
+              </div>
+              <div class="mini-metric">
+                <h4>Most Loved Feature</h4>
+                <div class="value">Quality</div>
+                <p>Customers repeatedly praise product results, premium feel, and effectiveness.</p>
+              </div>
+              <div class="mini-metric">
+                <h4>Immediate Action</h4>
+                <div class="value">Reply Fast</div>
+                <p>Prioritize 1-star reviews mentioning damaged items, refunds, wrong items, or delays.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card hero-card">
+            <div class="section-head">
+              <div>
+                <h3>AI Snapshot</h3>
+                <p>Quick summary of what matters most right now</p>
+              </div>
+              <div class="pill-head">Live Summary</div>
+            </div>
+
+            <div class="health-grid" style="grid-template-columns:1fr;gap:14px;">
+              <div class="mini-metric">
+                <h4>Escalation Risk</h4>
+                <div class="value" style="color:var(--danger)">High</div>
+                <p>Wrong item and damaged packaging complaints are increasing and may impact repeat purchase rate.</p>
+              </div>
+              <div class="mini-metric">
+                <h4>Customer Mood</h4>
+                <div class="value" style="color:var(--success)">Mostly Positive</div>
+                <p>Sentiment remains healthy due to strong quality perception and decent product satisfaction.</p>
+              </div>
+              <div class="mini-metric">
+                <h4>Priority Platform</h4>
+                <div class="value" style="color:var(--primary)">Amazon</div>
+                <p>The largest review volume and most urgent complaints are currently coming from Amazon.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts">
+          <div class="card chart-card">
+            <div class="section-head">
+              <div>
+                <h3>Sentiment Overview</h3>
+                <p>Distribution of positive, neutral, and negative customer reviews</p>
+              </div>
+              <div class="pill-head">All Platforms</div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="sentimentPie"></canvas>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="section-head">
+              <div>
+                <h3>Issue Breakdown</h3>
+                <p>Most common problems identified from AI topic clustering</p>
+              </div>
+              <div class="pill-head">Top Issues</div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="issueBar"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card line-card">
+          <div class="section-head">
+            <div>
+              <h3>Review Trend Analysis</h3>
+              <p>Weekly movement of positive and negative reviews over time</p>
+            </div>
+            <div class="pill-head">Last 8 Weeks</div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="trendLine"></canvas>
+          </div>
+        </div>
+
+        <div class="bottom">
+          <div class="card panel">
+            <div class="section-head">
+              <div>
+                <h3>Priority Alerts</h3>
+                <p>Operational signals that need immediate action</p>
+              </div>
+            </div>
+
+            <div class="alerts">
+              <div class="alert high">
+                <div class="alert-top">
+                  <h4>Damaged packaging complaints have sharply increased</h4>
+                  <span class="priority-pill pill-high">High Priority</span>
+                </div>
+                <p>48 customers reported damaged or crushed packaging in the last 24 hours. This likely indicates a warehouse handling or packaging material issue.</p>
+              </div>
+
+              <div class="alert medium">
+                <div class="alert-top">
+                  <h4>Delivery delay mentions are trending upward</h4>
+                  <span class="priority-pill pill-medium">Medium Priority</span>
+                </div>
+                <p>Delivery-related complaints rose by 20% this week, especially on Amazon and Flipkart. Courier SLA and dispatch flow should be reviewed.</p>
+              </div>
+
+              <div class="alert medium">
+                <div class="alert-top">
+                  <h4>Refund and replacement keywords detected more often</h4>
+                  <span class="priority-pill pill-medium">Medium Priority</span>
+                </div>
+                <p>AI detected increasing usage of “refund”, “replace”, and “wrong item” in low-rating reviews. Fulfillment accuracy may be slipping.</p>
+              </div>
+
+              <div class="alert low">
+                <div class="alert-top">
+                  <h4>Price-value concern appears in mixed reviews</h4>
+                  <span class="priority-pill pill-low">Low Priority</span>
+                </div>
+                <p>A small but recurring segment of customers feels pricing is slightly high. This could be improved with bundles or better value messaging.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card panel">
+            <div class="section-head">
+              <div>
+                <h3>Review Feed</h3>
+                <p>Recent customer feedback enriched with AI summaries and platform badges</p>
+              </div>
+              <div class="pill-head">5 Recent Reviews</div>
+            </div>
+
+            <div class="reviews">
+              <div class="review">
+                <div class="review-top">
+                  <div class="user">
+                    <div class="user-avatar">AR</div>
+                    <div>
+                      <h4>Ananya R.</h4>
+                      <p>2 hours ago</p>
+                    </div>
+                  </div>
+                  <div class="review-meta">
+                    <span class="platform-badge platform-amazon">Amazon</span>
+                    <span class="rating">⭐ 1.0</span>
+                  </div>
+                </div>
+                <div class="review-text">
+                  Product quality is okay, but it arrived two days late and the outer box was damaged. This is the second time I faced a packaging issue.
+                </div>
+                <div class="tags">
+                  <span class="tag issue">Delivery Delay</span>
+                  <span class="tag issue">Packaging Issue</span>
+                  <span class="tag negative">Negative Sentiment</span>
+                </div>
+                <div class="ai-note">
+                  <strong>AI Summary:</strong> Repeated delivery and packaging complaints suggest an operational problem rather than a product problem. This review should be handled quickly to reduce churn risk.
+                </div>
+                <div class="actions">
+                  <button class="btn-sm btn-main">Reply</button>
+                  <button class="btn-sm btn-ghost">Mark Resolved</button>
+                  <button class="btn-sm btn-soft">Tag Issue</button>
+                </div>
+              </div>
+
+              <div class="review">
+                <div class="review-top">
+                  <div class="user">
+                    <div class="user-avatar">VK</div>
+                    <div>
+                      <h4>Vikram K.</h4>
+                      <p>5 hours ago</p>
+                    </div>
+                  </div>
+                  <div class="review-meta">
+                    <span class="platform-badge platform-flipkart">Flipkart</span>
+                    <span class="rating">⭐ 5.0</span>
+                  </div>
+                </div>
+                <div class="review-text">
+                  Excellent product. The texture feels premium and results were visible within a week. Packaging also looked very professional.
+                </div>
+                <div class="tags">
+                  <span class="tag issue">Product Quality</span>
+                  <span class="tag positive">Positive Sentiment</span>
+                  <span class="tag positive">Packaging Praise</span>
+                </div>
+                <div class="ai-note">
+                  <strong>AI Summary:</strong> Strong positive feedback focused on quality and presentation. This type of review is a good candidate for testimonials and marketing creatives.
+                </div>
+                <div class="actions">
+                  <button class="btn-sm btn-main">Reply</button>
+                  <button class="btn-sm btn-ghost">Mark Resolved</button>
+                  <button class="btn-sm btn-soft">Tag Issue</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="insights">
+          <div class="insight">
+            <h4>Top Issue This Week</h4>
+            <div class="value">32%</div>
+            <p>Delivery and packaging together contribute the largest share of negative sentiment, making operations the biggest improvement opportunity.</p>
+          </div>
+          <div class="insight">
+            <h4>Most Loved Feature</h4>
+            <div class="value">Quality</div>
+            <p>Customers consistently praise effectiveness and product feel. This strength should be amplified in product messaging and ads.</p>
+          </div>
+          <div class="insight">
+            <h4>Recommended Action</h4>
+            <div class="value">Respond Fast</div>
+            <p>Prioritize 1-star reviews mentioning damaged items, late delivery, refunds, or wrong products to reduce churn and improve trust.</p>
+          </div>
+        </section>
+      </section>
+
+      <section id="analyticsTab" class="tab-content">
+        <div class="analytics-grid">
+          <div class="card panel">
+            <div class="section-head">
+              <div>
+                <h3>Platform Performance</h3>
+                <p>Review performance across major ecommerce channels</p>
+              </div>
+              <div class="pill-head">Monthly View</div>
+            </div>
+
+            <div class="analytics-list">
+              <div class="metric-list-item">
+                <div>
+                  <h4>Amazon</h4>
+                  <p>Highest volume, highest complaint rate</p>
+                </div>
+                <div class="metric-value">4.1</div>
+              </div>
+
+              <div class="metric-list-item">
+                <div>
+                  <h4>Flipkart</h4>
+                  <p>Strong positive sentiment on quality</p>
+                </div>
+                <div class="metric-value">4.4</div>
+              </div>
+
+              <div class="metric-list-item">
+                <div>
+                  <h4>Shopify Store</h4>
+                  <p>Lower volume, better delivery feedback</p>
+                </div>
+                <div class="metric-value">4.3</div>
+              </div>
+
+              <div class="metric-list-item">
+                <div>
+                  <h4>Instagram</h4>
+                  <p>More support and replacement related issues</p>
+                </div>
+                <div class="metric-value">3.8</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card panel">
+            <div class="section-head">
+              <div>
+                <h3>Issue Impact Summary</h3>
+                <p>Which issue types affect the brand the most</p>
+              </div>
+              <div class="pill-head">AI Ranked</div>
+            </div>
+
+            <div class="analytics-list">
+              <div class="metric-list-item">
+                <div>
+                  <h4>Delivery Delays</h4>
+                  <p>Most frequent operational issue</p>
+                </div>
+                <div class="metric-value">35%</div>
+              </div>
+
+              <div class="metric-list-item">
+                <div>
+                  <h4>Packaging Damage</h4>
+                  <p>High escalation risk</p>
+                </div>
+                <div class="metric-value">26%</div>
+              </div>
+
+              <div class="metric-list-item">
+                <div>
+                  <h4>Support Delays</h4>
+                  <p>Major trust-impacting factor</p>
+                </div>
+                <div class="metric-value">15%</div>
+              </div>
+
+              <div class="metric-list-item">
+                <div>
+                  <h4>Price Concerns</h4>
+                  <p>Lower urgency but recurring</p>
+                </div>
+                <div class="metric-value">10%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts">
+          <div class="card chart-card">
+            <div class="section-head">
+              <div>
+                <h3>Sentiment Distribution</h3>
+                <p>Customer mood across all platforms</p>
+              </div>
+              <div class="pill-head">Realtime</div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="analyticsPie"></canvas>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="section-head">
+              <div>
+                <h3>Issue Category Weight</h3>
+                <p>Complaints grouped by topic</p>
+              </div>
+              <div class="pill-head">AI Clusters</div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="analyticsBar"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card line-card">
+          <div class="section-head">
+            <div>
+              <h3>Sentiment Trend Over Time</h3>
+              <p>Positive vs negative trend movement</p>
+            </div>
+            <div class="pill-head">Quarter View</div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="analyticsLine"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section id="reviewsTab" class="tab-content">
+        <div class="reviews-page-grid">
+          <div class="card panel">
+            <div class="section-head">
+              <div>
+                <h3>All Recent Reviews</h3>
+                <p>Unified feed from multiple platforms with AI tagging</p>
+              </div>
+              <div class="pill-head">Live Feed</div>
+            </div>
+
+            <div class="reviews">
+              <div class="review">
+                <div class="review-top">
+                  <div class="user">
+                    <div class="user-avatar">AR</div>
+                    <div>
+                      <h4>Ananya R.</h4>
+                      <p>Amazon • 2 hours ago</p>
+                    </div>
+                  </div>
+                  <div class="review-meta">
+                    <span class="platform-badge platform-amazon">Amazon</span>
+                    <span class="rating">⭐ 1.0</span>
+                  </div>
+                </div>
+                <div class="review-text">
+                  Product quality is okay, but it arrived two days late and the outer box was damaged. This is the second time I faced a packaging issue.
+                </div>
+                <div class="tags">
+                  <span class="tag issue">Delivery Delay</span>
+                  <span class="tag issue">Packaging Issue</span>
+                  <span class="tag negative">Negative Sentiment</span>
+                </div>
+                <div class="ai-note">
+                  <strong>AI Summary:</strong> High priority operational complaint. Repeated issue pattern suggests warehouse or courier process weakness.
+                </div>
+                <div class="actions">
+                  <button class="btn-sm btn-main">Reply</button>
+                  <button class="btn-sm btn-ghost">Mark Resolved</button>
+                  <button class="btn-sm btn-soft">Tag Issue</button>
+                </div>
+              </div>
+
+              <div class="review">
+                <div class="review-top">
+                  <div class="user">
+                    <div class="user-avatar">RP</div>
+                    <div>
+                      <h4>Rahul P.</h4>
+                      <p>Instagram • 1 day ago</p>
+                    </div>
+                  </div>
+                  <div class="review-meta">
+                    <span class="platform-badge platform-instagram">Instagram</span>
+                    <span class="rating">⭐ 2.0</span>
+                  </div>
+                </div>
+                <div class="review-text">
+                  I received the wrong variant and had to contact support twice. Still waiting for a replacement update.
+                </div>
+                <div class="tags">
+                  <span class="tag issue">Wrong Item</span>
+                  <span class="tag issue">Support Delay</span>
+                  <span class="tag negative">Negative Sentiment</span>
+                </div>
+                <div class="ai-note">
+                  <strong>AI Summary:</strong> Fulfillment plus service recovery issue. This review should be escalated to support immediately.
+                </div>
+                <div class="actions">
+                  <button class="btn-sm btn-main">Reply</button>
+                  <button class="btn-sm btn-ghost">Mark Resolved</button>
+                  <button class="btn-sm btn-soft">Tag Issue</button>
+                </div>
+              </div>
+
+              <div class="review">
+                <div class="review-top">
+                  <div class="user">
+                    <div class="user-avatar">VK</div>
+                    <div>
+                      <h4>Vikram K.</h4>
+                      <p>Flipkart • 5 hours ago</p>
+                    </div>
+                  </div>
+                  <div class="review-meta">
+                    <span class="platform-badge platform-flipkart">Flipkart</span>
+                    <span class="rating">⭐ 5.0</span>
+                  </div>
+                </div>
+                <div class="review-text">
+                  Excellent product. The texture feels premium and results were visible within a week. Packaging also looked very professional.
+                </div>
+                <div class="tags">
+                  <span class="tag issue">Product Quality</span>
+                  <span class="tag positive">Positive Sentiment</span>
+                  <span class="tag positive">Packaging Praise</span>
+                </div>
+                <div class="ai-note">
+                  <strong>AI Summary:</strong> Great candidate for social proof and customer testimonial use.
+                </div>
+                <div class="actions">
+                  <button class="btn-sm btn-main">Reply</button>
+                  <button class="btn-sm btn-ghost">Mark Resolved</button>
+                  <button class="btn-sm btn-soft">Tag Issue</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card filter-panel">
+            <div class="section-head">
+              <div>
+                <h3>Filters</h3>
+                <p>Quickly narrow review results</p>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label>Platform</label>
+              <select>
+                <option>All Platforms</option>
+                <option>Amazon</option>
+                <option>Flipkart</option>
+                <option>Shopify</option>
+                <option>Instagram</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label>Sentiment</label>
+              <select>
+                <option>All Sentiments</option>
+                <option>Positive</option>
+                <option>Mixed</option>
+                <option>Negative</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label>Rating</label>
+              <select>
+                <option>All Ratings</option>
+                <option>5 Star</option>
+                <option>4 Star</option>
+                <option>3 Star</option>
+                <option>2 Star</option>
+                <option>1 Star</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label>Keyword</label>
+              <input type="text" placeholder="e.g. refund, late, damaged" />
+            </div>
+
+            <div class="actions">
+              <button class="btn-sm btn-main">Apply Filters</button>
+              <button class="btn-sm btn-ghost">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="alertsTab" class="tab-content">
+        <div class="card panel">
+          <div class="section-head">
+            <div>
+              <h3>Alerts Center</h3>
+              <p>Track urgent review spikes and issue escalation signals.</p>
+            </div>
+            <div class="pill-head">Priority Queue</div>
+          </div>
+
+          <div class="alerts">
+            <div class="alert high">
+              <div class="alert-top">
+                <h4>Damaged packaging spike detected</h4>
+                <span class="priority-pill pill-high">High Priority</span>
+              </div>
+              <p>48 complaints in the last 24 hours. Packaging quality needs immediate review.</p>
+            </div>
+
+            <div class="alert medium">
+              <div class="alert-top">
+                <h4>Refund-related mentions increasing</h4>
+                <span class="priority-pill pill-medium">Medium Priority</span>
+              </div>
+              <p>Refund and replacement phrases are appearing more frequently in new low-rated reviews.</p>
+            </div>
+
+            <div class="alert low">
+              <div class="alert-top">
+                <h4>Price concern appearing in mixed reviews</h4>
+                <span class="priority-pill pill-low">Low Priority</span>
+              </div>
+              <p>Not critical yet, but customers are starting to compare price vs quantity more often.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="aiInsightsTab" class="tab-content">
+        <div class="insights">
+          <div class="insight">
+            <h4>Root Cause Insight</h4>
+            <div class="value">Logistics</div>
+            <p>Most negative sentiment is driven by shipping and packaging, not product dissatisfaction.</p>
+          </div>
+          <div class="insight">
+            <h4>Growth Opportunity</h4>
+            <div class="value">Testimonials</div>
+            <p>Positive reviews on quality can be reused in product pages, creatives, and campaigns.</p>
+          </div>
+          <div class="insight">
+            <h4>AI Recommendation</h4>
+            <div class="value">Act Fast</div>
+            <p>Respond within 2 hours to 1-star reviews mentioning delay, refund, wrong item, or damage.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="reportsTab" class="tab-content">
+        <div class="card panel">
+          <div class="section-head">
+            <div>
+              <h3>Reports</h3>
+              <p>Generate weekly and monthly summaries for brand performance.</p>
+            </div>
+            <div class="pill-head">Exports</div>
+          </div>
+
+          <div class="analytics-list">
+            <div class="metric-list-item">
+              <div>
+                <h4>Weekly Review Summary</h4>
+                <p>Includes sentiment changes and top issues</p>
+              </div>
+              <div class="metric-value">PDF</div>
+            </div>
+
+            <div class="metric-list-item">
+              <div>
+                <h4>Monthly Brand Health Report</h4>
+                <p>Tracks review volume, issue trends, and action items</p>
+              </div>
+              <div class="metric-value">CSV</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="productsTab" class="tab-content">
+        <div class="card panel">
+          <div class="section-head">
+            <div>
+              <h3>Products</h3>
+              <p>Monitor performance of products based on review intelligence.</p>
+            </div>
+            <div class="pill-head">Catalog View</div>
+          </div>
+
+          <div class="analytics-list">
+            <div class="metric-list-item">
+              <div>
+                <h4>NovaSkin Serum</h4>
+                <p>Highest review volume, strong quality sentiment</p>
+              </div>
+              <div class="metric-value">4.4</div>
+            </div>
+
+            <div class="metric-list-item">
+              <div>
+                <h4>NovaSkin Moisturizer</h4>
+                <p>Mixed sentiment, packaging complaints rising</p>
+              </div>
+              <div class="metric-value">4.0</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="platformsTab" class="tab-content">
+        <div class="card panel">
+          <div class="section-head">
+            <div>
+              <h3>Platforms</h3>
+              <p>Compare how each ecommerce channel is performing.</p>
+            </div>
+            <div class="pill-head">Comparison</div>
+          </div>
+
+          <div class="analytics-list">
+            <div class="metric-list-item">
+              <div>
+                <h4>Amazon</h4>
+                <p>Highest review volume and most urgent complaints</p>
+              </div>
+              <div class="metric-value">Primary</div>
+            </div>
+
+            <div class="metric-list-item">
+              <div>
+                <h4>Flipkart</h4>
+                <p>Best rating trend over the last month</p>
+              </div>
+              <div class="metric-value">Strong</div>
+            </div>
+
+            <div class="metric-list-item">
+              <div>
+                <h4>Instagram</h4>
+                <p>Low volume but high service-related issue rate</p>
+              </div>
+              <div class="metric-value">Watch</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="settingsTab" class="tab-content">
+        <div class="card panel">
+          <div class="section-head">
+            <div>
+              <h3>Settings</h3>
+              <p>Manage dashboard preferences and integrations.</p>
+            </div>
+            <div class="pill-head">Preferences</div>
+          </div>
+
+          <div class="filter-group">
+            <label>Default Theme</label>
+            <select id="settingsThemeSelect">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="midnight">Midnight</option>
+              <option value="aurora">Aurora</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Notification Frequency</label>
+            <select>
+              <option>Realtime</option>
+              <option>Hourly</option>
+              <option>Daily</option>
+            </select>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let sentimentPieChart, issueBarChart, trendLineChart;
+    let analyticsPieChart, analyticsBarChart, analyticsLineChart;
+
+    function cssVar(name) {
+      return getComputedStyle(document.body).getPropertyValue(name).trim();
+    }
+
+    function hexToRgba(hex, alpha) {
+      const c = hex.replace('#', '');
+      const expanded = c.length === 3 ? c.split('').map(x => x + x).join('') : c;
+      const bigint = parseInt(expanded, 16);
+      const r = (bigint >> 16) & 255;
+      const g = (bigint >> 8) & 255;
+      const b = bigint & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function createGradient(ctx, color1, color2) {
+      const g = ctx.createLinearGradient(0, 0, 0, 280);
+      g.addColorStop(0, color1);
+      g.addColorStop(1, color2);
+      return g;
+    }
+
+    function destroyCharts() {
+      [sentimentPieChart, issueBarChart, trendLineChart, analyticsPieChart, analyticsBarChart, analyticsLineChart]
+        .forEach(chart => {
+          if (chart) chart.destroy();
+        });
+    }
+
+    function buildCharts() {
+      Chart.defaults.font.family = 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      Chart.defaults.color = cssVar('--muted');
+
+      const textMuted = cssVar('--muted');
+      const line = cssVar('--line');
+      const success = cssVar('--success');
+      const danger = cssVar('--danger');
+      const warning = cssVar('--warning');
+      const primary = cssVar('--primary');
+      const violet = cssVar('--violet');
+
+      const pieCanvas = document.getElementById('sentimentPie');
+      const barCanvas = document.getElementById('issueBar');
+      const lineCanvas = document.getElementById('trendLine');
+
+      if (pieCanvas && barCanvas && lineCanvas) {
+        const pieCtx = pieCanvas.getContext('2d');
+        const barCtx = barCanvas.getContext('2d');
+        const lineCtx = lineCanvas.getContext('2d');
+
+        sentimentPieChart = new Chart(pieCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Positive', 'Neutral', 'Negative'],
+            datasets: [{
+              data: [72, 10, 18],
+              backgroundColor: [success, warning, danger],
+              borderWidth: 0,
+              hoverOffset: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '73%',
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: {
+                  usePointStyle: true,
+                  pointStyle: 'circle',
+                  boxWidth: 10,
+                  padding: 18,
+                  color: textMuted
+                }
+              }
+            }
+          }
+        });
+
+        issueBarChart = new Chart(barCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Delivery', 'Packaging', 'Quality', 'Price', 'Support'],
+            datasets: [{
+              data: [35, 26, 14, 10, 15],
+              backgroundColor: [primary, violet, success, warning, danger],
+              borderRadius: 12,
+              borderSkipped: false,
+              maxBarThickness: 40
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 900, easing: 'easeOutQuart' },
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: textMuted } },
+              y: {
+                beginAtZero: true,
+                grid: { color: line },
+                ticks: { color: textMuted, callback: value => value + '%' }
+              }
+            }
+          }
+        });
+
+        const posGradient = createGradient(lineCtx, hexToRgba(success, 0.22), hexToRgba(success, 0.02));
+        const negGradient = createGradient(lineCtx, hexToRgba(danger, 0.22), hexToRgba(danger, 0.02));
+
+        trendLineChart = new Chart(lineCtx, {
+          type: 'line',
+          data: {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7', 'Week 8'],
+            datasets: [
+              {
+                label: 'Positive Reviews',
+                data: [220, 250, 265, 290, 315, 340, 360, 390],
+                borderColor: success,
+                backgroundColor: posGradient,
+                fill: true,
+                tension: 0.35,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                pointBackgroundColor: success,
+                pointBorderWidth: 0
+              },
+              {
+                label: 'Negative Reviews',
+                data: [80, 76, 70, 88, 95, 102, 98, 110],
+                borderColor: danger,
+                backgroundColor: negGradient,
+                fill: true,
+                tension: 0.35,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                pointBackgroundColor: danger,
+                pointBorderWidth: 0
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            animation: { duration: 900, easing: 'easeOutQuart' },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: {
+                  color: textMuted,
+                  usePointStyle: true,
+                  pointStyle: 'circle',
+                  boxWidth: 10
+                }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: textMuted } },
+              y: { beginAtZero: true, grid: { color: line }, ticks: { color: textMuted } }
+            }
+          }
+        });
+      }
+
+      const aPieCanvas = document.getElementById('analyticsPie');
+      const aBarCanvas = document.getElementById('analyticsBar');
+      const aLineCanvas = document.getElementById('analyticsLine');
+
+      if (aPieCanvas && aBarCanvas && aLineCanvas) {
+        const aPieCtx = aPieCanvas.getContext('2d');
+        const aBarCtx = aBarCanvas.getContext('2d');
+        const aLineCtx = aLineCanvas.getContext('2d');
+
+        analyticsPieChart = new Chart(aPieCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Positive', 'Mixed', 'Negative'],
+            datasets: [{
+              data: [68, 17, 15],
+              backgroundColor: [success, warning, danger],
+              borderWidth: 0,
+              hoverOffset: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '70%',
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: {
+                  usePointStyle: true,
+                  pointStyle: 'circle',
+                  boxWidth: 10,
+                  padding: 18,
+                  color: textMuted
+                }
+              }
+            }
+          }
+        });
+
+        analyticsBarChart = new Chart(aBarCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Delivery', 'Packaging', 'Support', 'Wrong Item', 'Price'],
+            datasets: [{
+              data: [35, 26, 15, 12, 10],
+              backgroundColor: [primary, violet, danger, warning, success],
+              borderRadius: 12,
+              borderSkipped: false,
+              maxBarThickness: 42
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: textMuted } },
+              y: { beginAtZero: true, grid: { color: line }, ticks: { color: textMuted, callback: value => value + '%' } }
+            }
+          }
+        });
+
+        const aPosGradient = createGradient(aLineCtx, hexToRgba(primary, 0.22), hexToRgba(primary, 0.02));
+        const aNegGradient = createGradient(aLineCtx, hexToRgba(danger, 0.22), hexToRgba(danger, 0.02));
+
+        analyticsLineChart = new Chart(aLineCtx, {
+          type: 'line',
+          data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [
+              {
+                label: 'Positive Trend',
+                data: [62, 64, 67, 69, 71, 72],
+                borderColor: primary,
+                backgroundColor: aPosGradient,
+                fill: true,
+                tension: 0.35,
+                pointRadius: 4,
+                pointBackgroundColor: primary,
+                pointBorderWidth: 0
+              },
+              {
+                label: 'Negative Trend',
+                data: [22, 21, 19, 18, 17, 15],
+                borderColor: danger,
+                backgroundColor: aNegGradient,
+                fill: true,
+                tension: 0.35,
+                pointRadius: 4,
+                pointBackgroundColor: danger,
+                pointBorderWidth: 0
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: {
+                  color: textMuted,
+                  usePointStyle: true,
+                  pointStyle: 'circle',
+                  boxWidth: 10
+                }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: textMuted } },
+              y: { beginAtZero: true, grid: { color: line }, ticks: { color: textMuted, callback: value => value + '%' } }
+            }
+          }
+        });
+      }
+    }
+
+    function updateCharts() {
+      destroyCharts();
+      buildCharts();
+    }
+
+    function applyTheme(theme) {
+      document.body.classList.remove('theme-dark', 'theme-midnight', 'theme-aurora');
+      if (theme === 'dark') document.body.classList.add('theme-dark');
+      if (theme === 'midnight') document.body.classList.add('theme-midnight');
+      if (theme === 'aurora') document.body.classList.add('theme-aurora');
+      localStorage.setItem('reviewiq-theme', theme);
+      document.getElementById('themeSelector').value = theme;
+      const settingsSelect = document.getElementById('settingsThemeSelect');
+      if (settingsSelect) settingsSelect.value = theme;
+      updateCharts();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      const targetTab = document.getElementById(tabId);
+      const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+
+      if (!targetTab || !targetBtn) return;
+
+      targetTab.classList.add('active');
+      targetBtn.classList.add('active');
+
+      const pageTitle = document.getElementById('pageTitle');
+      const pageSubtitle = document.getElementById('pageSubtitle');
+
+      const titles = {
+        dashboardTab: ['Review Intelligence Dashboard', 'Turn scattered ecommerce reviews into clear insights, faster actions, and stronger product decisions.'],
+        analyticsTab: ['Analytics Overview', 'Track sentiment, platform performance, and issue categories with clear visual insights.'],
+        reviewsTab: ['Review Management', 'Manage review feed, inspect complaints, and respond to customers from one place.'],
+        alertsTab: ['Alerts Center', 'Track urgent review spikes, operational problems, and high-priority customer risks.'],
+        aiInsightsTab: ['AI Insights', 'Explore AI-generated summaries, root causes, and recommended actions.'],
+        reportsTab: ['Reports', 'Generate exports and summaries for weekly and monthly review intelligence.'],
+        productsTab: ['Products', 'Monitor product-level review trends, strengths, and customer pain points.'],
+        platformsTab: ['Platforms', 'Compare performance and customer feedback across all connected channels.'],
+        settingsTab: ['Settings', 'Manage preferences, integrations, and dashboard behavior.']
+      };
+
+      if (titles[tabId]) {
+        pageTitle.textContent = titles[tabId][0];
+        pageSubtitle.textContent = titles[tabId][1];
+      }
+
+      localStorage.setItem('reviewiq-active-tab', tabId);
+      requestAnimationFrame(() => updateCharts());
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('themeSelector').addEventListener('change', (e) => {
+      applyTheme(e.target.value);
+    });
+
+    document.getElementById('settingsThemeSelect').addEventListener('change', (e) => {
+      applyTheme(e.target.value);
+    });
+
+    const collapseBtn = document.getElementById('collapseBtn');
+    const savedCollapsed = localStorage.getItem('reviewiq-sidebar-collapsed') === 'true';
+
+    if (savedCollapsed && window.innerWidth > 960) {
+      document.body.classList.add('sidebar-collapsed');
+    }
+
+    collapseBtn.addEventListener('click', () => {
+      if (window.innerWidth <= 960) return;
+      document.body.classList.toggle('sidebar-collapsed');
+      localStorage.setItem('reviewiq-sidebar-collapsed', document.body.classList.contains('sidebar-collapsed'));
+    });
+
+    const savedTheme = localStorage.getItem('reviewiq-theme') || 'light';
+    applyTheme(savedTheme);
+
+    const savedTab = localStorage.getItem('reviewiq-active-tab') || 'dashboardTab';
+    switchTab(savedTab);
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth <= 960) {
+        document.body.classList.remove('sidebar-collapsed');
+      } else if (localStorage.getItem('reviewiq-sidebar-collapsed') === 'true') {
+        document.body.classList.add('sidebar-collapsed');
+      }
+    });
+  </script>
+</body>
+</html>
